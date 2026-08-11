@@ -152,6 +152,10 @@ h2 + * { margin-top: 22px; }
 .book-form { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 40px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-sm); }
 .book-form input, .book-form select { font-family: var(--sans); font-size: 1rem; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); }
 .book-form input:focus, .book-form select:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.book-cta { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 46px 40px; text-align: center; box-shadow: var(--shadow-sm); }
+.book-cta .btn { width: 100%; }
+.book-cta-alt { color: var(--muted); font-size: 0.98rem; margin: 22px 0 8px; }
+.book-cta-phone { font-family: var(--serif); font-size: 1.7rem; color: var(--ink); text-decoration: none; font-weight: 600; }
 .form-status { text-align: center; font-weight: 600; min-height: 1.2em; color: var(--accent); }
 
 /* --- Контакты --- */

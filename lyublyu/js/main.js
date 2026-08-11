@@ -5,8 +5,9 @@
   const el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
 
   const YANDEX = "https://yandex.ru/maps/org/lyublyu_pilates/79484976232/";
+  const YCLIENTS = "https://n1626969.yclients.com/"; // онлайн-запись студии
   const PHONE = "+7 (985) 770-01-09";
-  const WA = "79857700109"; // для wa.me
+  const WA = "79857700109"; // только для tel: ссылки
 
   const FORMATS = [
     { n: "01", title: "Мини-группа", img: "assets/p01.jpg", desc: "Занятия на реформерах в компании до трёх человек — внимание тренера к каждому и доступная цена.", price: "2 500 ₽", per: "занятие" },
@@ -37,7 +38,7 @@
   ];
 
   // TODO: вставить реальные ссылки Telegram / ВК студии
-  const SOCIALS = { telegram: "", vk: "", whatsapp: "https://wa.me/" + WA };
+  const SOCIALS = { telegram: "", vk: "" };
 
   function renderFormats() {
     const box = $("#formats-cards");
@@ -92,23 +93,22 @@
     const bl = $("#book-links");
     if (SOCIALS.telegram) { const a = el("a", null, "Telegram"); a.href = SOCIALS.telegram; a.target = "_blank"; bl.appendChild(a); }
     if (SOCIALS.vk) { const a = el("a", null, "ВКонтакте"); a.href = SOCIALS.vk; a.target = "_blank"; bl.appendChild(a); }
-    const wa = el("a", null, "Написать в WhatsApp"); wa.href = SOCIALS.whatsapp; wa.target = "_blank"; bl.appendChild(wa);
   }
 
-  function renderBookingSelect() {
-    const sel = $("#book-format");
-    sel.appendChild(new Option("Формат занятия (любой)", ""));
-    FORMATS.forEach((f) => sel.appendChild(new Option(f.title, f.title)));
-  }
-
-  function onSubmit(e) {
-    e.preventDefault();
-    const f = e.target;
-    const text = `Заявка на пробное (Люблю пилатес)%0AИмя: ${encodeURIComponent(f.name.value)}%0AТелефон: ${encodeURIComponent(f.phone.value)}%0AФормат: ${encodeURIComponent(f.format.value || "любой")}`;
-    window.open(`https://wa.me/${WA}?text=${text}`, "_blank", "noopener");
-    f.reset();
-    const st = $("#form-status");
-    st.textContent = "Спасибо! Мы свяжемся с вами и подберём время 🤍";
+  function setupBooking() {
+    // Все кнопки «Записаться» ведут в онлайн-запись студии (YCLIENTS)
+    document.querySelectorAll('a[href="#book"]').forEach((a) => {
+      a.href = YCLIENTS; a.target = "_blank"; a.rel = "noopener";
+    });
+    // Форму заменяем на CTA-блок онлайн-записи
+    const form = $("#book-form");
+    if (!form) return;
+    const cta = el("div", "book-cta");
+    cta.innerHTML =
+      `<a class="btn btn-grad btn-lg" href="${YCLIENTS}" target="_blank" rel="noopener">Записаться онлайн</a>` +
+      `<p class="book-cta-alt">Онлайн-запись за минуту — выберите время, формат и тренера. Или позвоните:</p>` +
+      `<a class="book-cta-phone" href="tel:+${WA}">${PHONE}</a>`;
+    form.replaceWith(cta);
   }
 
   function initReveal() {
@@ -149,9 +149,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    renderFormats(); renderPrices(); renderReviews(); renderContacts(); renderBookingSelect();
-    renderGallery(); setPhotos();
-    $("#book-form").addEventListener("submit", onSubmit);
+    renderFormats(); renderPrices(); renderReviews(); renderContacts();
+    renderGallery(); setPhotos(); setupBooking();
     initReveal(); initHeader(); initMenu();
   });
 })();
