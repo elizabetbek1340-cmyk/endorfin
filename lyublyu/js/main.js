@@ -16,7 +16,8 @@
   ];
 
   // Фото студии
-  const HERO_PHOTO = "assets/p04.jpg";
+  const HERO_ARCHED = "assets/p04.jpg";  // арочное фото справа (десктоп)
+  const HERO_PHOTO = "assets/p11.jpg";   // фон-фото (только мобильный) — реформеры, контрастнее
   const ABOUT_PHOTO = "assets/p08.jpg";
   const GALLERY = ["assets/p02.jpg", "assets/p07.jpg", "assets/p10.jpg", "assets/p12.jpg"];
 
@@ -144,7 +145,11 @@
   }
 
   function setPhotos() {
-    const hp = $("#hero-photo"); if (hp && HERO_PHOTO) hp.style.backgroundImage = `url('${HERO_PHOTO}')`;
+    const arched = $("#hero-photo");
+    if (arched && HERO_ARCHED) arched.style.backgroundImage = `url('${HERO_ARCHED}')`;
+    // фон-фото (слой для мобильного) — инлайн-путь резолвится относительно документа
+    const hbp = document.querySelector(".hero-bg-photo");
+    if (hbp && HERO_PHOTO) hbp.style.backgroundImage = `url('${HERO_PHOTO}')`;
     const ap = $("#about-photo"); if (ap && ABOUT_PHOTO) ap.style.backgroundImage = `url('${ABOUT_PHOTO}')`;
   }
 
